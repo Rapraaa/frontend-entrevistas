@@ -137,7 +137,7 @@ export function ResultScreen() {
                   </span>
                 </div>
                 <div
-                  className="mt-3 h-5 w-full border-[3px] border-ink bg-surface overflow-hidden"
+                  className="mt-3 h-5 w-full border-[3px] border-ink bg-papel overflow-hidden"
                   role="progressbar"
                   aria-valuenow={score}
                   aria-valuemin={0}
@@ -145,7 +145,7 @@ export function ResultScreen() {
                   aria-label={`Puntaje ${score} de 100`}
                 >
                   <div
-                    className="h-full border-r-2 border-ink bg-ink/85 transition-[width] duration-[900ms] ease-out"
+                    className="h-full bg-ink transition-[width] duration-[900ms] ease-out"
                     style={{ width: `${anchoBarra}%` }}
                   />
                 </div>
