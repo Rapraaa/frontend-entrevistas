@@ -242,3 +242,18 @@
     white-space: nowrap;
     border-width: 0;
 }
+
+@keyframes latir {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.55;
+        transform: scale(1.18);
+    }
+}
+
+.latiendo {
+    animation: latir 1s ease-in-out infinite;
+}

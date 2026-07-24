@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { prefiereMenosMovimiento } from '../lib/entorno';
 import { Bot, User, Terminal } from 'lucide-react';
 
 type Turno = { autor: 'ia' | 'tu'; texto: string };
@@ -21,11 +22,7 @@ export function DemoEntrevista() {
   const cajaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reducido =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reducido) {
+    if (prefiereMenosMovimiento()) {
       setTurnos(GUION);
       setIndice(GUION.length);
       return;
