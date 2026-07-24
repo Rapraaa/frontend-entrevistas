@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import {
-  LayoutDashboard, Sparkles, User, Globe,
+  LayoutDashboard, Sparkles, User, BookOpen,
   Shield, MessageSquare, GaugeCircle, Briefcase, SlidersHorizontal, Building2,
   type LucideIcon,
 } from 'lucide-react';
@@ -62,8 +62,8 @@ export function Sidebar({ abierto = false, onCerrar }: Props) {
         <NavLink to="/perfil" className={cls} onClick={onCerrar}>
           <User size={17} strokeWidth={2.5} /> Mi perfil
         </NavLink>
-        <NavLink to="/publico/roles" className={cls} onClick={onCerrar}>
-          <Globe size={17} strokeWidth={2.5} /> Catálogo público
+        <NavLink to="/preguntas" className={cls} onClick={onCerrar}>
+          <BookOpen size={17} strokeWidth={2.5} /> Banco de preguntas
         </NavLink>
 
         {isAdmin && (
