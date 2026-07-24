@@ -1,15 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, type ChangeEvent } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
 import { Input } from '../ui/Input';
+import { TextArea } from '../ui/TextArea';
 import { Chip } from '../ui/Chip';
 import { getCatalog, createInterview } from '../lib/interviews';
 import { listTechnologies } from '../lib/catalogs';
 import { ApiError } from '../lib/api';
 import { etiqueta } from '../lib/etiquetas';
+import { extraerTextoPdf } from '../lib/cv';
+import { Sparkles, Upload, FileCheck2, X } from 'lucide-react';
 
 const FALLBACK = {
   types: ['Técnica', 'Teórica'],
@@ -44,6 +47,14 @@ export function SetupScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [catalogoCaido, setCatalogoCaido] = useState(false);
+
+  const [jobTitle, setJobTitle] = useState('');
+  const [jobDescription, setJobDescription] = useState('');
+  const [cvTexto, setCvTexto] = useState('');
+  const [cvNombre, setCvNombre] = useState('');
+  const [cvCargando, setCvCargando] = useState(false);
+  const [cvError, setCvError] = useState('');
+  const cvInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -96,6 +107,41 @@ export function SetupScreen() {
     setTechnologies(technologies.filter((t) => t !== techToRemove));
   };
 
+  const onCvSeleccionado = async (e: ChangeEvent<HTMLInputElement>) => {
+    const archivo = e.target.files?.[0];
+    e.target.value = '';
+    if (!archivo) return;
+    if (archivo.type !== 'application/pdf') {
+      setCvError('El CV debe ser un archivo PDF.');
+      return;
+    }
+    if (archivo.size > 5 * 1024 * 1024) {
+      setCvError('El PDF es muy grande (máximo 5 MB).');
+      return;
+    }
+    setCvCargando(true);
+    setCvError('');
+    try {
+      const texto = await extraerTextoPdf(archivo);
+      if (!texto.trim()) {
+        setCvError('No se pudo leer texto del PDF. ¿Es un PDF escaneado (imagen)?');
+        return;
+      }
+      setCvTexto(texto);
+      setCvNombre(archivo.name);
+    } catch {
+      setCvError('No se pudo leer el PDF. Intenta con otro archivo.');
+    } finally {
+      setCvCargando(false);
+    }
+  };
+
+  const quitarCv = () => {
+    setCvTexto('');
+    setCvNombre('');
+    setCvError('');
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (technologies.length === 0) {
@@ -110,6 +156,9 @@ export function SetupScreen() {
         target_role: targetRole,
         seniority,
         technologies,
+        ...(jobTitle.trim() ? { job_title: jobTitle.trim() } : {}),
+        ...(jobDescription.trim() ? { job_description: jobDescription.trim() } : {}),
+        ...(cvTexto ? { cv_text: cvTexto } : {}),
       });
       navigate(`/interview/${interview._id}`);
     } catch (err) {
@@ -184,6 +233,80 @@ export function SetupScreen() {
               </div>
             </div>
 
+            <details className="border-2 border-trazo bg-surface2">
+              <summary className="cursor-pointer px-4 py-3 font-mono text-sm font-bold text-fg flex items-center gap-2">
+                <Sparkles size={15} strokeWidth={3} className="text-acento" aria-hidden="true" />
+                Personalizar con el puesto y tu CV (opcional)
+              </summary>
+              <div className="flex flex-col gap-4 border-t-2 border-trazo p-4">
+                <p className="font-mono text-xs text-muted">
+                  Si pegas la oferta real y subes tu CV, la IA hará preguntas alineadas a ese puesto y
+                  a tu experiencia, como una entrevista de verdad.
+                </p>
+
+                <Input
+                  label="Título del puesto"
+                  placeholder="Ej: Backend Senior en Globant"
+                  value={jobTitle}
+                  onChange={(e) => setJobTitle(e.target.value)}
+                  maxLength={200}
+                />
+
+                <TextArea
+                  label="Descripción de la oferta"
+                  placeholder="Pega aquí la descripción del trabajo (responsabilidades, requisitos, stack...)."
+                  value={jobDescription}
+                  onChange={(e) => setJobDescription(e.target.value)}
+                  maxLength={6000}
+                  className="min-h-[120px]"
+                />
+
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono font-bold text-sm text-fg">Tu CV (PDF)</span>
+                  <input
+                    ref={cvInputRef}
+                    type="file"
+                    accept="application/pdf"
+                    className="hidden"
+                    onChange={onCvSeleccionado}
+                  />
+                  {cvNombre ? (
+                    <div className="flex items-center justify-between gap-3 border-2 border-trazo bg-verde px-3 py-2">
+                      <span className="flex items-center gap-2 font-mono text-xs font-bold text-ink min-w-0">
+                        <FileCheck2 size={16} strokeWidth={3} aria-hidden="true" />
+                        <span className="truncate">{cvNombre}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={quitarCv}
+                        aria-label="Quitar CV"
+                        className="shrink-0 grid h-8 w-8 place-items-center border-2 border-ink bg-surface text-fg"
+                      >
+                        <X size={14} strokeWidth={3} />
+                      </button>
+                    </div>
+                  ) : (
+                    <Button
+                      type="button"
+                      variante="secundario"
+                      disabled={cvCargando}
+                      onClick={() => cvInputRef.current?.click()}
+                    >
+                      <span className="flex items-center gap-2">
+                        <Upload size={15} strokeWidth={3} aria-hidden="true" />
+                        {cvCargando ? 'LEYENDO PDF...' : 'SUBIR CV'}
+                      </span>
+                    </Button>
+                  )}
+                  {cvError && (
+                    <p role="alert" className="font-mono text-xs text-rojo">
+                      {cvError}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </details>
+
             <div className="border-2 border-trazo bg-surface2 p-4">
               <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted mb-2">
                 Lo que vas a practicar
@@ -196,6 +319,14 @@ export function SetupScreen() {
                 )}
                 .
               </p>
+              {(jobTitle.trim() || cvNombre) && (
+                <p className="font-mono text-xs text-verde font-bold mt-2 flex items-center gap-1.5">
+                  <Sparkles size={13} strokeWidth={3} aria-hidden="true" />
+                  Personalizada
+                  {jobTitle.trim() && ` para ${jobTitle.trim()}`}
+                  {cvNombre && ' · con tu CV'}
+                </p>
+              )}
               <p className="font-mono text-xs text-muted mt-2">
                 Unas 10 preguntas, alrededor de 15 minutos. Puedes guardar y salir cuando quieras.
               </p>
