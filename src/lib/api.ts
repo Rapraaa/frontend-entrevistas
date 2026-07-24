@@ -26,7 +26,7 @@ export class ApiError extends Error {
   }
 }
 
-const RUTAS_PUBLICAS = ['/', '/login', '/registro', '/publico', '/auth/callback'];
+const RUTAS_PUBLICAS = ['/', '/login', '/registro', '/publico', '/preguntas', '/auth/callback'];
 
 function esRutaPrivada(pathname: string): boolean {
   return !RUTAS_PUBLICAS.some(
