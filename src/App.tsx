@@ -7,6 +7,7 @@ import { Login } from './pages/Login';
 import { Registro } from './pages/Registro';
 import { AuthCallback } from './pages/AuthCallback';
 import { NotFound } from './pages/NotFound';
+import { PantallaCargando } from './ui/PantallaCargando';
 
 // Las pantallas pesadas (gráficos, formularios, editor) se cargan bajo demanda:
 // así el bundle inicial no arrastra recharts ni react-hook-form.
@@ -35,18 +36,11 @@ const PublicCatalogDetail = lazy(() =>
   import('./pages/PublicCatalogDetail').then((m) => ({ default: m.PublicCatalogDetail })),
 );
 
-function Cargando() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-base font-mono text-muted">
-      Cargando_
-    </div>
-  );
-}
 
 function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<Cargando />}>
+      <Suspense fallback={<PantallaCargando />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
