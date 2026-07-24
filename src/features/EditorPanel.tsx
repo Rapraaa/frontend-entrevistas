@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useMemo, type KeyboardEvent, type UIEvent 
 import { FileCode2, NotebookPen, Send, Play, Terminal, X, Loader2, Plus } from 'lucide-react';
 import { Chip } from '../ui/Chip';
 import { Button } from '../ui/Button';
+import { MenuFlotante } from '../ui/MenuFlotante';
 import { ejecutar, type Resultado } from '../lib/runner';
 import { LENGUAJES, buscarLenguaje, detectarLenguajes } from '../lib/lenguajes';
 
@@ -61,6 +62,7 @@ export function EditorPanel({ tecnologias, onCodeChange, limpiarSenal, onSubmit,
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   const gutterRef = useRef<HTMLDivElement>(null);
+  const masRef = useRef<HTMLButtonElement>(null);
 
   const nombres = useMemo(() => {
     const mapa = new Map<string, string>();
@@ -186,8 +188,9 @@ export function EditorPanel({ tecnologias, onCodeChange, limpiarSenal, onSubmit,
           );
         })}
 
-        <div className="relative shrink-0">
+        <div className="shrink-0">
           <button
+            ref={masRef}
             type="button"
             onClick={() => setMenuAbierto((v) => !v)}
             aria-label="Agregar archivo de otro lenguaje"
@@ -197,24 +200,28 @@ export function EditorPanel({ tecnologias, onCodeChange, limpiarSenal, onSubmit,
           >
             <Plus size={16} strokeWidth={3} />
           </button>
-          {menuAbierto && (
-            <>
-              <div className="fixed inset-0 z-10" onClick={() => setMenuAbierto(false)} aria-hidden="true" />
-              <div className="absolute left-0 top-full z-20 mt-1 w-40 border-2 border-trazo bg-surface shadow-brutal">
-                {LENGUAJES.map((l) => (
-                  <button
-                    key={l.id}
-                    type="button"
-                    onClick={() => agregarArchivo(l.id)}
-                    className="block w-full px-3 py-2 text-left font-mono text-xs text-fg hover:bg-surface2"
-                  >
-                    solucion.{l.extension}
-                    <span className="text-muted"> · {l.nombre}</span>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+          <MenuFlotante anclaRef={masRef} abierto={menuAbierto} onCerrar={() => setMenuAbierto(false)}>
+            <p className="border-b-2 border-trazo bg-surface2 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+              Nuevo archivo
+            </p>
+            {LENGUAJES.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                role="menuitem"
+                onClick={() => agregarArchivo(l.id)}
+                className="flex w-full items-center gap-3 border-b-2 border-trazo/40 px-3 py-2.5 text-left hover:bg-surface2 last:border-b-0"
+              >
+                <span className="grid h-6 w-6 shrink-0 place-items-center border-2 border-trazo bg-lila font-mono text-[9px] font-bold text-ink">
+                  {l.extension}
+                </span>
+                <span className="flex flex-col">
+                  <span className="font-mono text-xs font-bold text-fg">solucion.{l.extension}</span>
+                  <span className="font-mono text-[10px] text-muted">{l.nombre}</span>
+                </span>
+              </button>
+            ))}
+          </MenuFlotante>
         </div>
 
         <button
