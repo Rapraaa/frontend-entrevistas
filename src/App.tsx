@@ -35,6 +35,9 @@ const PublicCatalog = lazy(() =>
 const PublicCatalogDetail = lazy(() =>
   import('./pages/PublicCatalogDetail').then((m) => ({ default: m.PublicCatalogDetail })),
 );
+const BancoPreguntas = lazy(() =>
+  import('./pages/BancoPreguntas').then((m) => ({ default: m.BancoPreguntas })),
+);
 
 
 function App() {
@@ -46,6 +49,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/preguntas" element={<BancoPreguntas />} />
           <Route path="/publico/:slug" element={<PublicCatalog />} />
           <Route path="/publico/:slug/:id" element={<PublicCatalogDetail />} />
 

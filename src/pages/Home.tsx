@@ -162,10 +162,10 @@ export function Home() {
                 </span>
               </Button>
               <Link
-                to="/publico/roles"
+                to="/preguntas"
                 className="inline-flex min-h-[44px] items-center justify-center border-2 border-trazo bg-surface px-5 py-3 font-mono font-bold uppercase text-fg shadow-brutal presiona"
               >
-                Ver catálogo
+                Ver preguntas
               </Link>
             </div>
 
@@ -311,8 +311,8 @@ export function Home() {
             Praxis — Proyecto integrador de Programación 3
           </p>
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <Link to="/publico/roles" className="inline-flex min-h-[44px] items-center font-mono text-xs text-fg hover:text-acento">
-              Catálogos
+            <Link to="/preguntas" className="inline-flex min-h-[44px] items-center font-mono text-xs text-fg hover:text-acento">
+              Preguntas
             </Link>
             <Link to="/login" className="inline-flex min-h-[44px] items-center font-mono text-xs text-fg hover:text-acento">
               Iniciar sesión
