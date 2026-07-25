@@ -77,6 +77,13 @@
 
 /* Impresión: solo el contenido, en claro y sin recortes */
 @media print {
+    @page {
+        margin: 1.4cm;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
     .no-print {
         display: none !important;
     }
@@ -94,14 +101,61 @@
     main {
         height: auto !important;
         overflow: visible !important;
+        background: #ffffff !important;
+    }
+    main {
+        padding: 0 !important;
+    }
+    .h-screen,
+    [class*="h-screen"],
+    [class*="max-h-"] {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+    }
+    .overflow-hidden,
+    .overflow-auto,
+    .overflow-y-auto,
+    .overflow-x-hidden {
+        overflow: visible !important;
     }
     .patron-puntos,
     .patron-rejilla,
     .patron-diagonal {
         background-image: none !important;
     }
-    .shadow-brutal {
+    .shadow-brutal,
+    .shadow-brutal-lg {
         box-shadow: none !important;
+    }
+    .reporte,
+    .reporte-grid {
+        display: block !important;
+    }
+    .reporte > *,
+    .reporte-grid > * {
+        margin-bottom: 1.5rem;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+    .reporte > *:last-child,
+    .reporte-grid > *:last-child {
+        margin-bottom: 0;
+    }
+    .reporte li,
+    .reporte img,
+    .evitar-corte {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .reporte-grid > * > div:first-child {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+    .reporte h1,
+    .reporte h2 {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 }
 
