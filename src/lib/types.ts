@@ -38,6 +38,9 @@ export type InterviewConfig = {
   target_role: string;
   seniority: string;
   technologies: string[];
+  job_title?: string;
+  job_description?: string;
+  cv_text?: string;
 };
 
 export type Interview = {
