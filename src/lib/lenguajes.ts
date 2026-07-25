@@ -45,3 +45,14 @@ export function detectarLenguaje(tecnologias: string[] = []): Lenguaje {
   }
   return LENGUAJE_POR_DEFECTO;
 }
+
+export function detectarLenguajes(tecnologias: string[] = []): Lenguaje[] {
+  const ids: string[] = [];
+  for (const tec of tecnologias) {
+    const clave = tec.toLowerCase().replace(/[\s._-]/g, '');
+    const directo = PISTAS[tec.toLowerCase()] ?? PISTAS[clave];
+    if (directo && !ids.includes(directo)) ids.push(directo);
+  }
+  if (ids.length === 0) return [LENGUAJE_POR_DEFECTO];
+  return ids.map(buscarLenguaje);
+}

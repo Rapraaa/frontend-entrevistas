@@ -7,7 +7,6 @@ import { Button } from '../ui/Button';
 import { ChatPanel } from './ChatPanel';
 import { EditorPanel } from './EditorPanel';
 import { getInterview, sendMessage, finishInterview } from '../lib/interviews';
-import { detectarLenguaje, buscarLenguaje } from '../lib/lenguajes';
 import { ApiError } from '../lib/api';
 import type { Interview } from '../lib/types';
 
@@ -18,8 +17,7 @@ export function InterviewScreen() {
   const [interview, setInterview] = useState<Interview | null>(null);
   const [answer, setAnswer] = useState('');
   const [code, setCode] = useState('');
-  const [lenguajeId, setLenguajeId] = useState('javascript');
-  const lenguaje = buscarLenguaje(lenguajeId);
+  const [limpiarSenal, setLimpiarSenal] = useState(0);
   const [sending, setSending] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [error, setError] = useState('');
@@ -30,7 +28,6 @@ export function InterviewScreen() {
     getInterview(id)
       .then((datos) => {
         setInterview(datos);
-        setLenguajeId(detectarLenguaje(datos.config.technologies).id);
       })
       .catch((err) =>
         setError(err instanceof ApiError ? err.message : 'Error al cargar la entrevista'),
@@ -45,11 +42,12 @@ export function InterviewScreen() {
     setSending(true);
     setError('');
     try {
-      const finalContent = content || `Envié mi solución en ${lenguaje.nombre}.`;
+      const finalContent = content || 'Adjunto mi solución en el editor.';
       const updated = await sendMessage(id, finalContent, snippet || undefined);
       setInterview(updated);
       setAnswer('');
       setCode('');
+      setLimpiarSenal((n) => n + 1);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Error al enviar el mensaje');
     } finally {
@@ -145,12 +143,11 @@ export function InterviewScreen() {
             sending={sending}
           />
           <EditorPanel
-            value={code}
-            onChange={setCode}
+            tecnologias={interview.config.technologies}
+            onCodeChange={setCode}
+            limpiarSenal={limpiarSenal}
             onSubmit={handleSend}
             sending={sending}
-            lenguaje={lenguaje}
-            onLenguajeChange={setLenguajeId}
           />
         </div>
       ) : (
