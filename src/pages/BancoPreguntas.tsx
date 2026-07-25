@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Inbox, MessageSquareCode } from 'lucide-react';
 import { Navbar } from '../ui/Navbar';
+import { DashboardShell } from '../layouts/DashboardShell';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { Chip } from '../ui/Chip';
@@ -99,26 +100,8 @@ export function BancoPreguntas() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-base">
-      <Navbar>
-        <ThemeToggle />
-        {isAuthenticated ? (
-          <Button variante="primario" onClick={() => navigate('/dashboard')}>
-            IR AL DASHBOARD
-          </Button>
-        ) : (
-          <>
-            <Button variante="secundario" onClick={() => navigate('/login')}>
-              INICIAR SESIÓN
-            </Button>
-            <Button variante="primario" onClick={() => navigate('/registro')}>
-              EMPEZAR
-            </Button>
-          </>
-        )}
-      </Navbar>
-
+  const contenido = (
+    <>
       <header className="border-b-[3px] border-trazo bg-lila px-5 py-12 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-ink/80">
@@ -275,6 +258,25 @@ export function BancoPreguntas() {
           </div>
         )}
       </main>
+    </>
+  );
+
+  if (isAuthenticated) {
+    return <DashboardShell conBreadcrumbs={false}>{contenido}</DashboardShell>;
+  }
+
+  return (
+    <div className="min-h-screen bg-base">
+      <Navbar>
+        <ThemeToggle />
+        <Button variante="secundario" onClick={() => navigate('/login')}>
+          INICIAR SESIÓN
+        </Button>
+        <Button variante="primario" onClick={() => navigate('/registro')}>
+          EMPEZAR
+        </Button>
+      </Navbar>
+      {contenido}
     </div>
   );
 }
