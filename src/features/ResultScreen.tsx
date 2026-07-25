@@ -100,6 +100,14 @@ export function ResultScreen() {
         )}
       </div>
 
+      <div className="border-[3px] border-trazo bg-surface p-2 shadow-brutal shrink-0">
+        <img 
+          src="/praxis.svg" 
+          alt="Praxis Logo" 
+          className="h-12 w-12 object-contain" 
+        />
+      </div>
+
       {error && (
         <div role="alert" className="p-3 border-2 border-trazo bg-rojo text-ink font-mono font-bold">
           {error}
