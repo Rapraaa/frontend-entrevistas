@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
@@ -17,19 +17,28 @@ const FALLBACK = {
   seniorities: ['Junior', 'Mid', 'Senior'],
 };
 
+type ConfigRepetir = {
+  interview_type?: string;
+  target_role?: string;
+  seniority?: string;
+  technologies?: string[];
+};
+
 export function SetupScreen() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const repetir = (location.state ?? null) as ConfigRepetir | null;
 
   const [interviewTypes, setInterviewTypes] = useState<string[]>(FALLBACK.types);
   const [jobRoles, setJobRoles] = useState<string[]>(FALLBACK.roles);
   const [seniorities, setSeniorities] = useState<string[]>(FALLBACK.seniorities);
 
-  const [interviewType, setInterviewType] = useState(FALLBACK.types[0]);
-  const [targetRole, setTargetRole] = useState(FALLBACK.roles[0]);
-  const [seniority, setSeniority] = useState(FALLBACK.seniorities[0]);
+  const [interviewType, setInterviewType] = useState(repetir?.interview_type ?? FALLBACK.types[0]);
+  const [targetRole, setTargetRole] = useState(repetir?.target_role ?? FALLBACK.roles[0]);
+  const [seniority, setSeniority] = useState(repetir?.seniority ?? FALLBACK.seniorities[0]);
 
   const [techInput, setTechInput] = useState('');
-  const [technologies, setTechnologies] = useState<string[]>([]);
+  const [technologies, setTechnologies] = useState<string[]>(repetir?.technologies ?? []);
   const [sugerencias, setSugerencias] = useState<string[]>([]);
 
   const [loading, setLoading] = useState(false);
@@ -47,17 +56,17 @@ export function SetupScreen() {
         if (types.data.length) {
           const names = types.data.map((c) => c.name);
           setInterviewTypes(names);
-          setInterviewType(names[0]);
+          if (!repetir?.interview_type) setInterviewType(names[0]);
         }
         if (roles.data.length) {
           const names = roles.data.map((c) => c.name);
           setJobRoles(names);
-          setTargetRole(names[0]);
+          if (!repetir?.target_role) setTargetRole(names[0]);
         }
         if (levels.data.length) {
           const names = levels.data.map((c) => c.name);
           setSeniorities(names);
-          setSeniority(names[0]);
+          if (!repetir?.seniority) setSeniority(names[0]);
         }
       } catch {
         setCatalogoCaido(true);

@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { LogOut, Menu } from 'lucide-react';
 import { Sidebar } from '../ui/Sidebar';
 import { Footer } from '../ui/Footer';
+import { ContenidoCargando } from '../ui/PantallaCargando';
 import { Breadcrumbs } from '../ui/Breadcrumbs';
 import { Navbar } from '../ui/Navbar';
 import { Avatar } from '../ui/Avatar';
@@ -65,7 +66,9 @@ export function DashboardLayout() {
         </div>
 
         <main className="flex-1 overflow-auto bg-base patron-puntos">
-          <Outlet />
+          <Suspense fallback={<ContenidoCargando />}>
+            <Outlet />
+          </Suspense>
         </main>
 
         <div className="no-print">

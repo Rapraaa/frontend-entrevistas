@@ -256,4 +256,15 @@
 
 .latiendo {
     animation: latir 1s ease-in-out infinite;
+@keyframes pulso {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.pulso {
+    animation: pulso 1.4s ease-in-out infinite;
 }
