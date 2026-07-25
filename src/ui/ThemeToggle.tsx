@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { leerPreferencia, guardarPreferencia, prefiereTemaOscuro } from '../lib/entorno';
 
 const KEY = 'praxis_tema';
 
 function temaInicial(): boolean {
-  const guardado = localStorage.getItem(KEY);
+  const guardado = leerPreferencia(KEY);
   if (guardado === 'dark') return true;
   if (guardado === 'light') return false;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return prefiereTemaOscuro();
 }
 
 export function ThemeToggle() {
@@ -16,7 +17,7 @@ export function ThemeToggle() {
   // Aplica el tema al <html> y lo persiste, para que sobreviva a recargas.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', oscuro ? 'dark' : 'light');
-    localStorage.setItem(KEY, oscuro ? 'dark' : 'light');
+    guardarPreferencia(KEY, oscuro ? 'dark' : 'light');
   }, [oscuro]);
 
   return (

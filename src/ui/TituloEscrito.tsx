@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { prefiereMenosMovimiento } from '../lib/entorno';
 
 type Props = {
   palabras: string[];
@@ -16,7 +17,7 @@ export function TituloEscrito({ palabras, className = '' }: Props) {
   const [estatico, setEstatico] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefiereMenosMovimiento()) {
       setEstatico(true);
       setTexto(palabras[0]);
     }
