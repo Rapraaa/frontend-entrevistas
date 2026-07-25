@@ -171,7 +171,7 @@ export function Home() {
 
             <p className="mt-5 flex items-center gap-2 font-mono text-xs text-muted">
               <ShieldCheck size={15} strokeWidth={2.5} aria-hidden="true" />
-              Sin tarjeta. Sin límite de intentos.
+              Sin tarjeta. Sin límite de intentos 𓅭.
             </p>
           </div>
 

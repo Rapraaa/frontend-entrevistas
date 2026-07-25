@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Borde negro (cuadrado exterior, esquinas perfectamente rectas) -->
+  <rect x="0" y="0" width="500" height="500" fill="#141110"/>
+  <!-- Fondo naranja -->
+  <rect x="27.3" y="27.3" width="445.4" height="445.4" fill="#E8622C"/>
+  <!-- Anillos concéntricos -->
+  <circle cx="250" cy="250" r="178"   fill="#141110"/>
+  <circle cx="250" cy="250" r="132.3" fill="#E8622C"/>
+  <circle cx="250" cy="250" r="117"   fill="#141110"/>
+  <circle cx="250" cy="250" r="67"    fill="#E8622C"/>
+  <circle cx="250" cy="250" r="51.7"  fill="#141110"/>
+  <circle cx="250" cy="250" r="5.5"   fill="#E8622C"/>
+</svg>

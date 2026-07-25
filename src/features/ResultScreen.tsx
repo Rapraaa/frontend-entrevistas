@@ -86,18 +86,28 @@ export function ResultScreen() {
   };
 
   return (
-    <div className="max-w-5xl w-full mx-auto p-6 flex flex-col gap-6">
-      <div>
-        <h1 className="font-mono font-bold text-4xl text-fg uppercase leading-none">
-          Reporte de simulación
-        </h1>
-        <div className="h-1.5 w-24 bg-naranja border-2 border-trazo mt-2" />
-        {interview && (
-          <p className="font-mono text-sm text-muted mt-3">
-            {etiqueta(interview.config.target_role)} · {etiqueta(interview.config.seniority)} ·{' '}
-            {interview.created_at?.slice(0, 10)}
-          </p>
-        )}
+    <div className="reporte max-w-5xl w-full mx-auto p-6 flex flex-col gap-6">
+      <div className="flex items-start justify-between gap-4 border-b-[3px] border-trazo pb-4">
+        <div>
+          <h1 className="font-mono font-bold text-4xl text-fg uppercase leading-none">
+            Reporte de simulación
+          </h1>
+          <div className="h-1.5 w-24 bg-naranja border-2 border-trazo mt-2" />
+          {interview && (
+            <p className="font-mono text-sm text-muted mt-3">
+              {etiqueta(interview.config.target_role)} · {etiqueta(interview.config.seniority)} ·{' '}
+              {interview.created_at?.slice(0, 10)}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="hidden font-mono text-xl font-bold uppercase tracking-tight text-fg sm:inline">
+            Praxis
+          </span>
+          <div className="border-[3px] border-trazo bg-surface p-1.5 shadow-brutal">
+            <img src="/praxis.svg" alt="Praxis" className="h-12 w-12 object-contain" />
+          </div>
+        </div>
       </div>
 
       {error && (
@@ -110,7 +120,7 @@ export function ResultScreen() {
 
       {interview && (
         <>
-          <div className={`border-[3px] border-trazo shadow-brutal-lg ${veredicto.fondo} aparece`}>
+          <div className={`evitar-corte border-[3px] border-trazo shadow-brutal-lg ${veredicto.fondo} aparece`}>
             <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="flex items-center gap-5 sm:flex-col sm:items-start sm:gap-3">
                 <div className="grid h-16 w-16 shrink-0 place-items-center border-[3px] border-ink bg-surface shadow-brutal">
@@ -156,7 +166,7 @@ export function ResultScreen() {
             </div>
           </div>
 
-          <Card className="lift">
+          <Card className="lift evitar-corte">
             <div className="flex items-center gap-2 mb-3 border-b-2 border-trazo pb-2">
               <Sparkles size={18} strokeWidth={2.5} className="text-fg" aria-hidden="true" />
               <h2 className="font-mono text-sm text-fg font-bold uppercase">
@@ -168,7 +178,7 @@ export function ResultScreen() {
             </p>
           </Card>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="reporte-grid grid grid-cols-1 md:grid-cols-3 gap-6">
             <ColumnaFeedback
               titulo="Fortalezas"
               fondo="bg-verde"

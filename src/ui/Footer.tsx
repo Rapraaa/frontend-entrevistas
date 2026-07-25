@@ -10,7 +10,7 @@ export function Footer() {
         </span>
       </div>
       <span className="font-mono text-xs text-muted">
-        © {new Date().getFullYear()} Praxis — Todos los derechos reservados
+        © {new Date().getFullYear()} Praxis — Todos los derechos reservados 𓅭
       </span>
     </footer>
   );
